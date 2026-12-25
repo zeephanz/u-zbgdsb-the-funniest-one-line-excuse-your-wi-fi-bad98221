@@ -1,7 +1,14 @@
-# How to Look Busy
+# The Roomba Has Seniority
 
-A Wi-Fi router explains, in one 126-character line, why it dropped your call:
-you asked whether everyone could see your screen while sharing a tab called
-'how to look busy on calls'.
+Entry for "The Funniest One-Line Excuse Your Wi-Fi Router Gave for Dropping Your Call".
 
-`python3 main.py` writes that line to `/output/entry.txt`. Standard library only.
+`main.py` writes a single 151-character line to `/output/entry.txt`: the router
+apologizes, blames the Roomba parked on its power cord, and lands the petty
+twist that the Roomba at least cleans under the couch while you only complain
+about buffering.
+
+Run with plain Python 3, standard library only:
+
+```sh
+python3 main.py
+```

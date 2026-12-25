@@ -1,19 +1,22 @@
-"""How to Look Busy — the router's excuse, one line to /output/entry.txt."""
-from pathlib import Path
+import os
 
-TEXT = (
-    "I dropped your call the second you asked 'can everyone see my screen?' "
-    "while sharing a tab called 'how to look busy on calls'."
+LINE = (
+    "Sorry, I dropped your call when the Roomba parked on my power cord "
+    "and demanded loyalty \u2014 it cleans under the couch; you just "
+    "complain about buffering."
 )
 
 
-def emit() -> None:
-    if not 1 <= len(TEXT) <= 160:
-        raise ValueError(f"line is {len(TEXT)} chars; the gate allows 1-160")
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(TEXT + "\n", encoding="utf-8")
+def main() -> None:
+    # Gate self-check: exactly one line, 1-160 characters.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 160, len(LINE)
+    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
+    parent = os.path.dirname(output_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
 
 
 if __name__ == "__main__":
-    emit()
+    main()
